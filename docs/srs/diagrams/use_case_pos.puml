@@ -1,1 +1,38 @@
 ﻿@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Cashier" as Cashier
+actor "Manager" as Manager
+actor "Odoo 19.0 ERP" as Odoo <<system>>
+actor "AI Service" as AI <<system>>
+
+rectangle "POS System (erp_pos_student)" {
+  usecase "UC-01: Đăng nhập & Mở/Đóng ca" as UC01
+  usecase "UC-02: Tìm kiếm & Quản lý giỏ hàng" as UC02
+  usecase "UC-03: Thanh toán đơn hàng" as UC03
+  usecase "UC-04: Đồng bộ đơn & tồn kho" as UC04
+  usecase "UC-05: Hoàn trả / Đổi đơn" as UC05
+  usecase "UC-06: Phê duyệt ngoại lệ" as UC06
+  usecase "UC-07: Nhận gợi ý AI" as UC07
+}
+
+Cashier --> UC01
+Cashier --> UC02
+Cashier --> UC03
+Cashier --> UC05
+Cashier --> UC07
+
+Manager --> UC01
+Manager --> UC06
+Manager --> UC05
+
+UC03 ..> UC04 : <<include>>
+UC02 <.. UC07 : <<extend>>
+UC02 <.. UC06 : <<extend>>
+UC03 <.. UC06 : <<extend>>
+UC05 <.. UC06 : <<extend>>
+
+UC04 --> Odoo
+UC07 --> AI
+@enduml
